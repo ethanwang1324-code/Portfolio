@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Wang | Mechanical and Automotive Engineering</title>
+<style>
+  :root { --bg:#101215; --card:#191c21; --text:#eceef1; --muted:#a3a9b3; --accent:#ff5a36; --line:#2b3038; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui, sans-serif; }
+  main, header, footer { max-width:960px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; flex-wrap:wrap; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); }
+  a { color:var(--text); text-decoration:none; }
+  a:hover { color:var(--accent); }
+  .hero { padding:72px 0 48px; }
+  h1 { font-size:clamp(2.2rem, 7vw, 3.8rem); line-height:1.1; }
+  .tag { color:var(--accent); font-weight:600; margin-bottom:12px; }
+  .hero p.intro { color:var(--muted); max-width:560px; margin-top:16px; }
+  section { padding:40px 0; border-top:1px solid var(--line); }
+  h2 { margin-bottom:20px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card p, li, .date { color:var(--muted); }
+  .tools { color:var(--accent) !important; font-size:.85rem; margin-top:12px; }
+  ul { padding-left:20px; }
+  footer { padding-top:24px; padding-bottom:40px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <strong>Ethan Wang</strong>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hero">
+    <p class="tag">Mechanical and Automotive Engineering</p>
+    <h1>Hi, I'm Ethan Wang.</h1>
+    <p class="intro">[One or two sentences: your school or job, what you like to build, and the role you're looking for.]</p>
+  </div>
+</header>
+
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>[Mechanical project]</h3>
+        <p>[The problem, your role, and the result with a number.]</p>
+        <p class="tools">[CAD and analysis tools]</p>
+      </article>
+      <article class="card">
+        <h3>[Automotive project]</h3>
+        <p>[What you designed, repaired or modified, and what changed.]</p>
+        <p class="tools">[Tools and methods]</p>
+      </article>
+      <article class="card">
+        <h3>[Software or other project]</h3>
+        <p>[What it does and why you made it.]</p>
+        <p class="tools">[Languages and tools]</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <h3>[Job, co-op or design team]</h3>
+    <p class="date">[Organization, start date to end date]</p>
+    <ul>
+      <li>[Something you did and its effect]</li>
+      <li>[Another accomplishment]</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>Design:</strong> [your CAD software]</li>
+      <li><strong>Analysis:</strong> [FEA, CFD, MATLAB, etc.]</li>
+      <li><strong>Hands-on:</strong> [machining, welding, 3D printing, vehicle work]</li>
+      <li><strong>Software:</strong> [programming languages]</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>[Your email address]</p>
+    <p>[Your LinkedIn and GitHub links]</p>
+  </section>
+</main>
+
+<footer>&copy; 2026 Ethan Wang</footer>
+</body>
+</html>
