@@ -4,196 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ethan Wang portfolio</title>
-<meta name="claude:search" content="Personal engineering portfolio website for an automotive engineering student on a formula electric team. Home introduces the person, their interests and two projects; other views hold project case studies with interactive launch and suspension demos, and work experience. Large peaks fill the home view and a race car drives a mountain road at dusk along the bottom of every view. Alpine dusk colours, park sign lettering.">
-<meta name="description" content="Automotive and vehicle engineering student at McMaster, working on vehicle dynamics with Mac Formula Electric.">
-<link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Personal engineering portfolio website for an automotive engineering student on a formula electric team, with separate home, projects and experience pages. Home has a large name, an about list with icons, a photo and an interactive launch model with throttle, gearing, mass and grip sliders. An RX-7 drives along a road past Mount Fuji at the bottom of every page. Black with a blue, rose or white accent, monospace type. All text and colours sit in content.js.">
+<meta name="description" content="Ethan Wang, automotive and vehicle engineering at McMaster. Vehicle dynamics on Mac Formula Electric. Summer 2027 co-op.">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky:#12303a;--card:#1c424d;--deep:#0c232b;--line:#3d6470;--ink:#f6f2e9;--soft:#c3d3d3;--glow:#ffb48a}
+:root{color-scheme:dark;--bg:#0a0c0f;--ink:#eef3f6;--soft:#9aa7b0;--line:#28313a;--ac:#8ecbff;--wash:color-mix(in srgb,var(--ac) 22%,var(--bg))}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--sky);color:var(--ink);font:17px/1.5 "National Park",Overpass,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(42px,6vw,52px)}h2{font-size:clamp(32px,4vw,42px)}h3{font-size:21px;font-weight:600}
-p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
-.in{width:100%;max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-header b{font-size:20px}nav{display:flex;gap:clamp(16px,3vw,32px)}
-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;border-bottom:2px solid transparent}nav a[aria-current]{border-color:var(--glow)}nav a:hover{border-color:var(--soft)}
-main h2:focus,main h1:focus{outline:0}
-.soft{color:var(--soft)}.note{font-size:14px;color:var(--soft);max-width:84ch}
-.todo{border:1.5px dashed #7fa0a8;border-radius:6px;padding:8px 12px;font-size:15px}
-#home{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px clamp(28px,9vw,150px);align-items:start;padding-block:clamp(14px,2.4vw,30px) clamp(230px,24vw,350px)}
-.work h1{max-width:13em;margin-bottom:20px}
-aside{background:var(--deep);border-radius:12px;padding:20px 22px}aside h2{font-size:32px;margin-bottom:6px}aside h3{margin:14px 0 8px}
-.coop{background:var(--glow);color:#2a1408;font-weight:600;border-radius:6px;padding:8px 12px;margin-top:14px}
-.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}.links a{display:inline-flex;align-items:center;min-height:44px}
-.skills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.skills li{background:var(--deep);border-radius:6px;padding:6px 12px;font-weight:500;font-size:16px}
-#likes{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-#likes li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;line-height:1.35}
-#likes svg{width:40px;height:40px;display:block}#likes span{color:var(--soft);font-size:15px}#likes b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
-.logo{width:44px;height:44px;border:1.5px dashed #7fa0a8;border-radius:6px;display:grid;place-items:center;font-size:13px;color:var(--soft)}
-.me{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center}
-.me figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--card)}.me figure svg{width:100%;height:100%;display:block}
-.me figcaption{position:absolute;inset:auto 0 0;padding:6px;text-align:center;font-size:14px;background:#0c232bd9}
-.pj{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;align-items:center;padding:14px;margin-top:12px;background:var(--card);border-radius:8px;text-decoration:none}
-.pj:hover{background:#25525f}.pj svg{width:100%;display:block;background:var(--deep);border-radius:5px}.pj h2{font-size:22px;font-weight:600}.pj p{color:var(--soft);font-size:16px;margin-top:4px}
-article{padding-block:clamp(20px,3vw,40px)}article+article{border-top:1px solid var(--line)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px 56px;margin-bottom:26px}.head .soft{margin-top:8px}
-.demo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;background:var(--deep);border-radius:10px;padding:clamp(16px,2.4vw,28px)}
-.demo svg{display:block;width:100%}.demo h3{margin-bottom:12px}.demo .side{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:16px}
-dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:27px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}dd small{font-size:16px;color:var(--soft)}
-label{display:flex;justify-content:space-between;gap:10px;font-size:15px}output{font-weight:600;font-variant-numeric:tabular-nums}
-input{width:100%;height:44px;margin:0;accent-color:var(--glow);cursor:pointer;display:block}
-.loop{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}.loop b{display:block;font-size:19px;font-weight:600}.loop li{color:var(--soft)}.loop b{color:var(--ink)}
-.below{margin-top:30px}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 48px;padding-block:22px;border-top:1px solid var(--line)}.job ul{margin:0;padding-left:20px}.job li+li{margin-top:6px}
-#stage{flex:1;display:grid;grid-template-rows:1fr auto}main{position:relative;z-index:1}
-.home main,.home #scene{grid-area:1/1/3/2}.home #scene{margin:0;background:linear-gradient(var(--sky),#2f4c5a 30%,#a97478 58%,#ffc39b 74%)}.home #road{position:absolute;bottom:0;height:clamp(560px,62vw,1040px)}
-.home #play{top:auto;bottom:16px}#play{z-index:2}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.seg button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);font:500 15px "National Park",Overpass,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
-#scene{position:relative;margin-top:24px;background:linear-gradient(var(--sky),#4b5a6b 30%,#c67f78 62%,#ffc39b 82%)}
-#road{display:block;width:100%;height:clamp(270px,38vh,420px)}
-#play{position:absolute;right:max(16px,4vw);top:0;min-height:44px;padding:0 18px;border:1px solid var(--soft);border-radius:6px;background:var(--sky);color:var(--ink);font:500 15px "National Park",Overpass,sans-serif;cursor:pointer}#play:hover{background:var(--card)}
-footer{background:#0c1c20;font-size:14px;padding-block:14px}
-svg text{font-family:"National Park",Overpass,sans-serif;fill:var(--ink)}
-@media(max-width:820px){#home,.head,.demo,.job{grid-template-columns:minmax(0,1fr)}.demo{gap:20px}#home{padding-bottom:300px}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header b{display:none}nav{width:100%;justify-content:space-between}.pj{grid-template-columns:92px minmax(0,1fr);gap:14px}.two,.loop{grid-template-columns:minmax(0,1fr)}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist Mono",ui-monospace,Consolas,monospace;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em}h3{font-size:19px;font-weight:600;line-height:1.35}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:4px}h1:focus,h2:focus{outline:0}
+.in{width:100%;max-width:1300px;margin-inline:auto;padding-inline:max(18px,4vw)}
+header .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px}header .logo{font-weight:700;text-decoration:none}header .logo i,.name i,.slash{color:var(--ac);font-style:normal}
+nav{display:flex;gap:clamp(16px,2.4vw,32px)}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a[aria-current]{color:var(--ac)}
+main{flex:1;position:relative;z-index:1;padding-block:clamp(14px,3.4vh,44px) 24px}.soft{color:var(--soft)}
+.home{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:36px clamp(36px,6vw,100px)}
+.name{font-size:clamp(42px,5.6vw,80px);letter-spacing:-.055em;line-height:1;text-transform:uppercase;margin:14px 0 24px}
+.study{font-size:clamp(16px,1.35vw,18px);line-height:2}.mark{white-space:nowrap;display:inline-block;background:var(--wash);color:var(--ac);padding:3px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lab{color:var(--soft);font-size:16px;font-weight:500;margin:22px 0 10px}
+#about{list-style:none;margin:0;padding:0;display:grid;gap:13px}#about li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:20px;align-items:center;line-height:1.45}#about svg,#about img{width:38px;height:38px;display:block;object-fit:contain}#about svg{width:34px;height:34px}
+.me{display:grid;grid-template-columns:124px minmax(0,1fr);gap:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.me figure{margin:0;border:1px solid var(--line);padding:7px;position:relative}.me figure::before{content:"";position:absolute;left:-1px;top:-1px;width:24px;height:24px;border:solid var(--ac);border-width:1px 0 0 1px}.me img{display:block;width:100%;height:auto}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;align-content:center;align-self:start;border-block:1px solid var(--line);padding-block:14px}.links a{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-weight:500}.links svg,.links img{width:22px;height:22px;object-fit:contain}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:18px}.row a{text-decoration:none}
+.team{display:inline-flex;align-items:center;gap:14px;margin-top:14px;text-decoration:none;font-weight:600}.team img{width:104px!important;height:auto}
+.rd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;margin:14px 0 4px}.rd dt{font-size:14px}.say{min-height:3.2em;margin:10px 0 14px}.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 32px;margin-bottom:10px}#hc{display:block;width:100%}
+.th{display:flex;gap:0;justify-content:flex-end}.th button{width:30px;display:grid;place-items:center}.th i{width:14px;height:14px;display:block}.th button[aria-pressed=true] i{outline:1px solid var(--ink);outline-offset:3px}footer .th{display:none}
+.list a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px 48px;align-items:center;padding-block:clamp(26px,4vh,46px);border-top:1px solid var(--line);text-decoration:none}.list a:last-child{border-bottom:1px solid var(--line)}.list a:hover h3{color:var(--ac)}.list h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;font-weight:700;line-height:1.15;margin-bottom:8px}.list b{color:var(--ac);font-size:26px;font-weight:500}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px clamp(36px,6vw,100px);margin:6px 0 28px}.head .soft{margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;border-block:1px solid var(--line);padding-block:20px;margin-bottom:32px}.facts div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;color:var(--soft);font-size:15px}.facts b{font-size:42px;line-height:1;color:var(--ac);letter-spacing:-.05em}.facts span{flex:1 1 130px;line-height:1.4}
+.demo{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:32px clamp(28px,4vw,64px)}.demo svg{display:block;width:100%}.demo h3{margin-bottom:14px}.side{display:flex;flex-direction:column;gap:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+dl{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:26px;font-weight:600;line-height:1.2}dd small{font-size:15px;color:var(--soft)}
+label{display:flex;justify-content:space-between;gap:10px;font-size:15px}output{font-weight:600;white-space:nowrap}
+input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--soft),var(--soft)) center/100% 1px no-repeat;cursor:pointer;display:block}input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:22px;background:var(--ac);border-radius:0}input::-moz-range-thumb{width:10px;height:22px;background:var(--ac);border:0;border-radius:0}
+button{font:500 15px "Geist Mono",ui-monospace,monospace;min-height:44px;background:none;border:0;border-radius:0;color:var(--soft);cursor:pointer;padding:0}button:hover{color:var(--ac)}.seg{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:12px}.seg button[aria-pressed=true]{color:var(--ac);box-shadow:inset 0 -1px var(--ac)}
+.note{font-size:14px;color:var(--soft);margin-top:22px;max-width:92ch}
+.exp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px clamp(36px,6vw,100px);margin-top:26px}.job{border-top:1px solid var(--line);padding-block:20px}.job .row{margin:0 0 10px}.job ul{margin:0;padding-left:18px}.job li{padding-left:4px;margin-top:5px;color:var(--soft)}.job li::marker{content:"/ ";color:var(--ac)}
+.exp aside h3{border-top:1px solid var(--line);padding-top:20px;margin-bottom:10px}.exp aside ul{list-style:none;margin:0 0 24px;padding:0;color:var(--soft);font-size:15px;display:grid;gap:8px}#skills{display:flex!important;flex-wrap:wrap;gap:8px}#skills li{background:var(--wash);color:var(--ac);padding:2px 9px}
+#scene{position:relative;overflow-x:clip;height:clamp(280px,34vh,430px);margin-top:-46px;--car:clamp(250px,25vw,370px)}
+.fuji{position:absolute;inset:-34px 0 calc(var(--car)*.215);background:var(--ac);isolation:isolate;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}.fuji div{position:absolute;inset:0;background:url(fuji.jpg) 66% 100%/cover;mix-blend-mode:multiply}
+.fuji::after{content:"";position:absolute;inset:0;background:var(--bg);mix-blend-mode:lighten}
+#road{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--car)*.4);display:block}
+#car{position:absolute;bottom:calc(var(--car)*.117);left:50%;width:var(--car);aspect-ratio:3;margin-left:calc(var(--car)*-.42)}#car img{position:absolute;display:block}#car .b{inset:0;width:100%}#car .w{width:13.75%;top:53.25%;filter:url(#wt)}#car .r{left:20%}#car .f{left:70.500%}
+.ctl{position:absolute;right:max(18px,4vw);bottom:calc(var(--car)*.322);display:flex;gap:22px;z-index:2}.ctl button{color:var(--ink);min-height:40px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft);padding-block:12px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+svg text{font-family:"Geist Mono",ui-monospace,monospace;fill:var(--ink)}
+@media(max-width:860px){.ctl{bottom:calc(var(--car)*.42)}#scene{margin-top:18px}.home,.head,.demo,.exp{grid-template-columns:minmax(0,1fr)}.list a{grid-template-columns:minmax(0,1fr) auto}.list a p:not(.soft){grid-column:1}.list a b{grid-column:2;grid-row:1}}
+@media(max-width:560px){header .in{grid-template-columns:auto 1fr}nav{justify-content:flex-end}header .th{display:none}footer .th{display:flex;margin-left:-8px}.knobs{gap:2px 20px;align-items:end}.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.name{font-size:14vw}.facts,.two{grid-template-columns:minmax(0,1fr)}.me{grid-template-columns:108px minmax(0,1fr)}#car{margin-left:calc(var(--car)*-.5)}}
 </style>
 </head>
 <body>
-<header><div class="in"><b>Ethan Wang</b><nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a></nav></div></header>
-<div id="stage"><main>
-<section class="view" id="v-home"><div id="home" class="in">
-  <div class="work"><h1 tabindex="-1">I work on how race cars accelerate and handle</h1>
-    <a class="pj" href="#acceleration"><svg viewBox="0 0 128 92" aria-hidden="true"><path d="M14 14V78H116" fill="none" stroke="#7fa0a8" stroke-width="2"/><path d="M14 78C30 40 56 28 112 20" fill="none" stroke="#ffb48a" stroke-width="4"/><path d="M14 78C22 20 34 58 112 66" fill="none" stroke="#f6f2e9" stroke-width="3"/></svg><div><h2>Longitudinal acceleration model</h2><p>A launch simulation for Mac Formula Electric that finds what limits the car: tyres, torque, gearing or aero</p></div></a>
-    <a class="pj" href="#suspension"><svg viewBox="0 0 128 92" aria-hidden="true"><path d="M0 22H30L42 44 36 68H0Z" fill="#9fb6b9"/><rect x="88" y="10" width="28" height="74" rx="7" fill="#050f12"/><path d="M38 40 90 32M34 64 90 64" stroke="#f6f2e9" stroke-width="5"/><path d="M34 22 70 64" stroke="#ffb48a" stroke-width="5"/></svg><div><h2>Suspension in Adams Car</h2><p>Learning how geometry moves camber and roll centre</p></div></a>
-    <ul class="skills" aria-label="Skills"><li>MATLAB</li><li>Simulink</li><li>Adams Car</li><li>SolidWorks</li><li>Fusion 360</li><li>Python</li><li>C++</li><li>Workshop tools</li></ul></div>
-  <aside><div class="me"><figure><svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H160V200H0Z" fill="#8c6f78"/><path d="M-10 150 46 74 70 108 104 52 175 150V200H-10Z" fill="#33525d"/><path d="M36 200Q38 146 80 144 122 146 124 200Z" fill="#0c232b"/><circle cx="80" cy="116" r="25" fill="#0c232b"/></svg><figcaption>Your photo</figcaption></figure>
-    <div><h2>Ethan Wang</h2><p>First-year automotive and vehicle engineering student at McMaster</p></div></div>
-    <p class="coop">Looking for a summer 2027 co-op from May</p>
-    <p class="links"><a href="mailto:ethan.wang1324@gmail.com">ethan.wang1324@gmail.com</a><a href="https://www.linkedin.com/in/ethan-wang-7226a72b4">LinkedIn</a></p>
-    <h3>Things I like</h3><ul id="likes"></ul></aside>
-</div></section>
-
-<section class="view" id="v-projects" hidden><div class="in">
-<article id="acceleration"><div class="head"><div><h2 tabindex="-1">Longitudinal acceleration model</h2><p class="soft">Mac Formula Electric, MATLAB and Simulink, 2026 to present</p></div>
-  <p>A teammate and I are building this straight-line model from scratch. I help implement the Simulink model and write parts of the MATLAB scripts that set vehicle parameters, run repeated cases and plot the results. The study runs a baseline launch, changes each input by 10% to see what matters most, then sweeps gear ratio and throttle.</p></div>
-  <div class="demo"><div><div class="seg" role="group" aria-label="Sweep"><button type="button" id="b-th" aria-pressed="true">Sweep throttle</button><button type="button" id="b-G" aria-pressed="false">Sweep gear ratio</button></div><h3 id="find"></h3><svg id="cs" height="250" role="img" aria-label="75 metre time for the chosen sweep"></svg>
-    <div class="two"><svg id="cv" height="180" role="img" aria-label="Speed against time"></svg><svg id="ck" height="180" role="img" aria-label="Rear slip ratio against time"></svg></div></div>
-    <div class="side"><div id="sl"></div><dl><div><dt>75 m time</dt><dd id="rt"></dd></div><div><dt>Peak slip ratio</dt><dd id="rk"></dd></div><div><dt>Peak acceleration</dt><dd id="ra"></dd></div></dl></div></div>
-  <p class="note" style="margin-top:12px">This browser demo follows the structure of our Simulink model, with a simplified tyre curve. Every number in it is a sample, not team data or a team result.</p>
-  <div class="below"><h3>How the model goes round each time step</h3><ol class="loop">
-    <li><b>Motor map</b>Pedal position and motor speed give torque, multiplied by the gear ratio.</li>
-    <li><b>Rear wheel spin</b>Drive torque minus tyre force times radius, over rotating inertia.</li>
-    <li><b>Slip ratio</b>How much faster the tyre surface moves than the car.</li>
-    <li><b>Tyre force</b>A Magic Formula tyre curve turns slip and load into grip.</li>
-    <li><b>Car acceleration</b>Tyre force minus drag, over mass, then integrated to speed and distance.</li>
-    <li><b>Rear axle load</b>Weight, downforce and load transfer set the grip for the next step.</li></ol></div>
-</article>
-<article id="suspension"><div class="head"><div><h2 tabindex="-1">Suspension in Adams Car</h2><p class="soft">Multibody simulation, learning project</p></div>
-  <div><p>I have been learning and testing in Adams Car to see how a suspension moves through its travel.</p><p class="todo" style="margin-top:12px">To add: the assembly and test you ran, and one plot</p></div></div>
-  <div class="demo"><div><h3>Front view of a double wishbone corner</h3><svg id="susp" viewBox="-30 -70 860 520" role="img" aria-label="Double wishbone suspension moving through wheel travel"></svg></div>
-    <div class="side"><div><label for="trav">Wheel travel<output id="tz"></output></label><input id="trav" type="range" min="-30" max="30" step="1" value="18"></div>
-    <dl><div><dt>Camber</dt><dd id="kc"></dd></div><div><dt>Roll centre height</dt><dd id="kr"></dd></div></dl><svg id="cam" height="190" role="img" aria-label="Camber against wheel travel"></svg></div></div>
-  <p class="note" style="margin-top:12px">A planar linkage with sample geometry, made for this website. It is not an Adams Car result or the team's suspension.</p>
-</article></div></section>
-
-<section class="view" id="v-experience" hidden><div class="in" style="padding-block:clamp(16px,2.6vw,34px)">
-  <h2 tabindex="-1" style="margin-bottom:24px">Experience</h2><div id="jobs"></div></div></section>
+<header><div class="in"><a class="logo" href="#home" id="logo"></a><nav aria-label="Main"><a href="#home">home</a><a href="#projects">projects</a><a href="#experience">experience</a></nav><div class="th"></div></div></header>
+<main class="in">
+<section id="v-home"><div class="home"><div>
+  <p class="soft"><span data-t="location"></span> <span class="slash">&nbsp;/&nbsp;</span> <span data-t="handle"></span></p>
+  <h1 class="name" tabindex="-1"><span data-t="name"></span><i>.</i></h1>
+  <p class="study"><span data-t="study"></span> <span class="mark" data-t="school"></span><br><span class="mark" data-t="term"></span></p>
+  <h2 class="lab" style="letter-spacing:0">about me</h2><ul id="about"></ul></div>
+ <div><div class="me"><figure><img id="photo" alt="" width="560" height="700"></figure><div><div class="links" id="links"></div><div id="team"></div></div></div>
+  <div class="row"><span class="soft">mac formula electric <span class="slash">/</span> launch model</span><a href="#acceleration">full model &gt;</a></div>
+  <dl class="rd"><div><dt>75 m time</dt><dd data-o="rt"></dd></div><div><dt>peak slip</dt><dd data-o="rk"></dd></div><div><dt>peak accel.</dt><dd data-o="ra"></dd></div><div><dt>speed at 75 m</dt><dd data-o="rv"></dd></div></dl>
+  <p class="soft say" data-o="find"></p><div class="knobs" data-knobs="th,G,m,mu"></div>
+  <svg id="hc" height="170" role="img" aria-label="Speed against time for this launch"></svg>
+ </div></div></section>
+<section id="v-projects" hidden><h2 tabindex="-1" style="margin-bottom:28px">Projects</h2><div class="list" id="plist"></div></section>
+<section id="v-acceleration" hidden><a class="back" href="#projects">&lt; projects</a><div class="head"><div><h2 tabindex="-1"></h2><p class="soft"></p></div><p></p></div><div class="facts" id="facts"></div>
+ <div class="demo"><div><div class="seg" role="group" aria-label="Sweep"><button type="button" id="b-th" aria-pressed="true">sweep throttle</button><button type="button" id="b-G" aria-pressed="false">sweep gear ratio</button></div><h3 data-o="find"></h3><svg id="cs" height="260" role="img" aria-label="75 metre time for the chosen sweep"></svg>
+  <div class="two"><svg id="cv" height="180" role="img" aria-label="Speed against time"></svg><svg id="ck" height="180" role="img" aria-label="Rear slip ratio against time"></svg></div></div>
+  <div class="side"><div data-knobs="th,G,m,mu,h"></div><dl><div><dt>75 m time</dt><dd data-o="rt"></dd></div><div><dt>peak slip</dt><dd data-o="rk"></dd></div><div><dt>peak accel.</dt><dd data-o="ra"></dd></div></dl></div></div>
+ <p class="note">Runs in your browser with the same equations as our Simulink model and the team's mass, aero, tyre fit and 600 V motor curve. Standing start, two rear motors, no traction control. These are model predictions, not track results.</p></section>
+<section id="v-suspension" hidden><a class="back" href="#projects">&lt; projects</a><div class="head"><div><h2 tabindex="-1"></h2><p class="soft"></p></div><p></p></div>
+ <div class="demo"><div><svg id="susp" viewBox="-30 -70 860 520" role="img" aria-label="Double wishbone suspension moving through wheel travel"></svg></div>
+  <div class="side"><div><label for="trav">Wheel travel<output id="tz"></output></label><input id="trav" type="range" min="-30" max="30" step="1" value="18"></div><dl><div><dt>camber</dt><dd id="kc"></dd></div><div><dt>roll centre height</dt><dd id="kr"></dd></div></dl><svg id="cam" height="190" role="img" aria-label="Camber against wheel travel"></svg></div></div>
+ <p class="note">A planar linkage with sample geometry, made for this website. It is not an Adams Car result or the team's suspension.</p></section>
+<section id="v-experience" hidden><h2 tabindex="-1">Experience</h2><div class="exp"><div id="jobs"></div><aside><h3>Skills</h3><ul id="skills"></ul><h3>Education</h3><ul id="edu"></ul><h3>Awards</h3><ul id="awards"></ul></aside></div></section>
 </main>
-<div id="scene"><button id="play" type="button">Pause the drive</button>
-<svg id="road" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A formula car driving a cliffside mountain road at dusk, with snowy peaks behind">
- <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="#d3c3bf"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a363e"/><stop offset="1" stop-color="#141316"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3a48"/><stop offset="1" stop-color="#ffb48a"/></linearGradient>
- <g id="wh"><circle r="63" fill="#121114"/><circle r="38" fill="#4a454e"/><circle r="38" fill="none" stroke="#a49ba2" stroke-width="4"/><path d="M0-34V34M-32.3-10.5 32.3 10.5M-20 27.5 20-27.5M-32.3 10.5 32.3-10.5M20 27.5-20-27.5" stroke="#d9d0d4" stroke-width="6"/><circle r="9" fill="#ffb48a"/></g></defs>
- <g id="clouds" fill="#e9d3cb"></g><g id="mts"><g id="l0"></g><g id="l1"></g></g><g transform="translate(0 480)"><g id="lm"></g><g id="l2"></g><g id="l3"></g>
- <g id="car"><ellipse cx="610" cy="336" rx="400" ry="10" fill="#14181a"/><g id="body">
-      <path d="M236 128H372V140Q300 150 236 142Z" fill="url(#gd)"/><path d="M226 96H352L346 106Q290 116 230 110Z" fill="url(#gd)"/>
-      <path d="M218 84H366L378 176H244Z" fill="#f7f2ec"/><path d="M218 84H366L368 98H222Z" fill="#ff9d6e"/>
-      <path d="M330 176 392 236M296 176 360 250" stroke="#141316" stroke-width="8"/>
-      <path d="M494 52 390 206M494 52 512 220" stroke="#2a272d" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <path d="M452 232Q470 150 505 116L522 118 540 232Z" fill="#232026"/>
-      <path d="M524 226Q520 166 548 158 586 160 606 214L600 236Z" fill="#2c4552"/>
-      <path d="M560 178 640 196" stroke="#2c4552" stroke-width="17" stroke-linecap="round"/><circle cx="648" cy="196" r="9" fill="#141316"/>
-      <path d="M522 122Q520 84 558 82 594 84 596 116L592 142Q560 156 530 146Z" fill="url(#gb)"/><path d="M560 104H596L594 126H566Q556 116 560 104Z" fill="url(#gv)"/><path d="M526 104Q534 84 558 82L556 90Q540 92 526 104Z" fill="#ff9d6e"/>
-      <path d="M350 232Q420 200 500 206L612 214Q650 190 676 176 700 170 716 188 850 204 962 250 972 262 960 274L860 296 420 304Q360 300 336 268Z" fill="url(#gb)"/>
-      <path d="M336 268Q360 300 420 304L860 296 960 274Q968 266 966 258 800 282 640 280 460 280 336 262Z" fill="#74163e"/>
-      <path d="M676 176Q680 140 692 134L702 136 712 186Z" fill="#2a272d"/>
-      <path d="M430 246Q520 226 640 240L668 296 440 304Q410 280 430 246Z" fill="url(#gd)"/><path d="M640 240 668 296 650 297 618 238Z" fill="#ff9d6e"/>
-      <path d="M718 236 822 262M722 268 822 278M400 240 372 262M420 286 372 278" stroke="#141316" stroke-width="7" stroke-linecap="round"/><path d="M732 222 806 256" stroke="#ff9d6e" stroke-width="5"/>
-      <path d="M922 262 950 300M944 262 976 300" stroke="#2a272d" stroke-width="7"/>
-      <path d="M900 304Q960 292 1034 306L1030 316H902Z" fill="url(#gd)"/><path d="M914 272 1018 286 1040 318H908Z" fill="#f7f2ec"/><path d="M1006 284 1018 286 1040 318H1026Z" fill="#ff9d6e"/>
-      <text x="296" y="156" text-anchor="middle" style="font:700 46px 'Barlow Semi Condensed',sans-serif;fill:#74163e">75</text>
-    </g><use href="#wh" id="wr"/><use href="#wh" id="wf"/></g></g>
-</svg></div></div>
-<footer><div class="in">Ethan Wang, 2026</div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wt" color-interpolation-filters="sRGB"><feColorMatrix id="tint" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+<div id="scene"><div class="fuji"><div></div></div><canvas id="road" aria-hidden="true"></canvas>
+ <div id="car"><img class="b" src="car.webp" alt="RX-7 driving past Mount Fuji"><img class="w r" src="wheel.webp" alt=""><img class="w f" src="wheel.webp" alt=""></div>
+ <div class="ctl"><button type="button" id="fast">speed up</button><button type="button" id="play">pause</button></div></div>
+<footer><div class="in"><span>2026 <span data-t="name"></span></span><div class="th"></div><span data-t="email"></span></div></footer>
+<script src="content.js"></script>
 <script>
-{
-const $=i=>document.getElementById(i);
-const ic=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="#ffb48a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-$('likes').innerHTML=[
-['<span class="logo">Logo</span>','Mac Formula Electric','Vehicle dynamics sub-team'],
-[ic('<path d="M17 31 8 12 16 9 24 7 32 9 40 12 31 31ZM17 31Q24 27 31 31M20 30 16 9M28 30 32 9M24 29V7"/><path d="M17 31Q17 41 24 41T31 31Z" fill="#ffb48a"/>'),'Varsity badminton','OFSAA boys doubles gold, 2026. Canadian Nationals bronze, 2024'],
-[ic('<circle cx="12" cy="32" r="6"/><circle cx="37" cy="32" r="6"/><path d="M18 33H31M4 18V26M4 18H11M6 26 18 23 24 23 33 25 45 32M20 23 22 17 26 23"/>'),'Race cars and supercars','I want to design and engineer them'],
-[ic('<path d="M30 8A10 10 0 0 0 20 21L7 34A4.500 4.500 0 0 0 14 41L27 28A10 10 0 0 0 40 18L33 21 27 15Z"/>'),'Working on cars','A summer in an auto shop, 2026']
-].map(([d,a,b])=>`<li>${d}<span><b>${a}</b>${b}</span></li>`).join('');
-$('jobs').innerHTML=[
-['Mac Formula Electric','Vehicle Dynamics Engineer','September 2026 to present',['Work with the vehicle dynamics team on a longitudinal acceleration simulation in MATLAB and Simulink','Assist a teammate in developing the model from the ground up, working with acceleration, velocity, displacement, motor speed and rear slip ratio','Write sections of the scripts that configure parameters, run repeated cases and plot results']],
-['TYT Auto Ltd.','Automotive Shop Assistant','June to August 2026',['Supported licensed mechanics with servicing and repair in a working shop','Helped with suspension repairs, including shock absorber replacement','Used automotive lifts, pneumatic impact guns and hand tools under shop safety procedures']],
-['Kumon','Instructor','September 2025 to August 2026',['Taught one-on-one and in groups, adapting explanations to each student','Graded work, tracked progress and pointed out where to improve']],
-['Education','McMaster University','September 2026 to present',['Automotive and Vehicle Engineering Technology','International Baccalaureate Diploma, St. Robert Catholic High School, 2022 to 2026']],
-['Skills','','',['Engineering software: MATLAB, Simulink, Fusion 360, SolidWorks','Programming: Python, C++','Workshop: lifts, impact guns, hand tools, routine maintenance, small-engine disassembly']],
-['Awards','','',['OFSAA Badminton, gold, boys doubles (2026)','Canadian Badminton Nationals, bronze (2024)','Wharton Global High School Investment Competition, semifinalist (2025)','Engineers Without Borders Social Change and Youth Leadership Conference, U of T, semifinalist (2024)']]
-].map(([a,b,c,l])=>`<div class="job"><div><h3>${a}</h3>${b?`<p>${b}</p><p class="soft">${c}</p>`:''}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-
-// launch model: same loop as the Simulink model, sample parameters throughout
-const S=[['th','Throttle',30,100,1,60,'%'],['G','Gear ratio',2.5,6,.1,4,''],['m','Mass with driver',200,360,5,280,'kg'],['mu','Tyre grip coefficient',1,1.8,.05,1.5,''],['h','Centre of gravity height',.2,.4,.01,.28,'m']];
-const p=Object.fromEntries(S.map(s=>[s[0],s[5]]));
-$('sl').innerHTML=S.map(([k,n,a,b,st,v])=>`<label for="s-${k}">${n}<output id="o-${k}"></output></label><input id="s-${k}" type="range" min="${a}" max="${b}" step="${st}" value="${v}">`).join('');
-const g=9.81,L=1.55,r=.2,I=.9,RPM=6500;
-function sim(p){
-  const dt=.001,B=11,C=1.5,out=[];let t=0,x=0,v=2/3.6,w=v/r,ax=0,ks=0;
+if(typeof SITE==='undefined')document.querySelector('main').innerHTML='<h2>content.js has a typing mistake</h2><p style="margin-top:20px">The page can\'t read content.js. Look at the last thing you changed. It is usually a missing comma after a row, or a missing quote mark.</p>';
+else{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),TH=SITE.themes||[{name:'main',...SITE.colours}];
+let rgb=[1,1,1],repaint=()=>{};
+const theme=(i,save)=>{const C=TH[i]||TH[0],R=document.documentElement.style;for(const[k,v]of Object.entries({bg:C.background,ink:C.text,soft:C.softText,line:C.lines,ac:C.accent}))R.setProperty('--'+k,v);
+ const x=document.createElement('canvas').getContext('2d');x.fillStyle=C.accent;rgb=(x.fillStyle.match(/[0-9a-f]{2}/gi)||['ff','ff','ff']).slice(0,3).map(h=>parseInt(h,16)/255);
+ $('tint').setAttribute('values',rgb.map(v=>[.5,.5,.5].map(q=>(q*v).toFixed(3)).join(' ')+' 0 0').join(' ')+' 0 0 0 1 0');
+ document.querySelectorAll('.th button').forEach(b=>b.setAttribute('aria-pressed',TH[b.dataset.i]===C));if(save)try{localStorage.setItem('theme',C.name)}catch{}repaint()};
+document.querySelectorAll('.th').forEach(d=>{d.setAttribute('role','group');d.setAttribute('aria-label','Colour theme');if(TH.length>1)d.innerHTML=TH.map((c,i)=>`<button type="button" data-i="${i}" title="${E(c.name)}" aria-label="${E(c.name)} theme"><i style="background:${E(c.accent)}"></i></button>`).join('');d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)theme(+b.dataset.i,true)})});
+{let s;try{s=localStorage.getItem('theme')}catch{}theme(Math.max(0,TH.findIndex(c=>c.name===s)))}
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=SITE[e.dataset.t]);
+$('photo').src=SITE.photo;$('photo').alt=SITE.name;$('logo').innerHTML=E(SITE.name.split(' ').map(w=>w[0]).join(''))+' <i>/</i>';
+const IC={
+racecar:'<circle cx="12" cy="32" r="6"/><circle cx="37" cy="32" r="6"/><path d="M18 33H31M4 18V26M4 18H11M6 26 18 23 24 23 33 25 45 32M20 23 22 17 26 23"/>',
+badminton:'<path d="M17 31 8 12 16 9 24 7 32 9 40 12 31 31ZM20 30 16 9M28 30 32 9M24 29V7M17 31Q17 41 24 41T31 31"/>',
+wrench:'<path d="M30 8A10 10 0 0 0 20 21L7 34A4.500 4.500 0 0 0 14 41L27 28A10 10 0 0 0 40 18L33 21 27 15Z"/>',
+chart:'<path d="M6 40H42M8 32 18 22 26 28 40 11M31 11H40V20"/>',star:'<path d="M24 6 29.500 18 42 19.500 32.500 28 35 41 24 34.500 13 41 15.500 28 6 19.500 18.500 18Z"/>',
+teach:'<path d="M4 18 24 9 44 18 24 27ZM13 23V34Q24 41 35 34V23M44 18V31"/>',camera:'<path d="M5 14H15L19 8H29L33 14H43V39H5Z"/><circle cx="24" cy="26" r="8"/>',
+music:'<path d="M17 36V10L39 6V32"/><circle cx="12" cy="36" r="5"/><circle cx="34" cy="32" r="5"/>',game:'<path d="M5 15H43V35H5ZM15 20V30M10 25H20"/><circle cx="31" cy="28" r="2"/><circle cx="37" cy="22" r="2"/>',
+book:'<path d="M24 13Q15 7 5 10V38Q15 35 24 41 33 35 43 38V10Q33 7 24 13ZM24 13V41"/>',travel:'<path d="M3 38 17 14 25 27 31 19 45 38Z"/>',food:'<path d="M14 6V42M8 6V16Q8 21 14 21T20 16V6M34 42V6Q26 12 27 27H34"/>',
+basketball:'<circle cx="24" cy="24" r="18"/><path d="M24 6V42M6 24H42M11 11.500Q20 24 11 36.500M37 11.500Q28 24 37 36.500"/>',car:'<path d="M10 34H4V26L9 23 16 15H30L38 23 45 26V34H40M18 34H32M9 23H38M24 15V23"/><circle cx="14" cy="34" r="4"/><circle cx="36" cy="34" r="4"/>',
+mail:'<path d="M5 11H43V37H5ZM5 12 24 27 43 12"/>',link:'<path d="M8 8H40V40H8ZM16 21V33M16 15V16M23 33V21M23 26Q24 21 28 21T33 26V33"/>'};
+const ic=k=>/\.(png|jpe?g|webp|svg|gif)$/i.test(k)?`<img src="${E(k)}" alt="">`:`<svg viewBox="0 0 48 48" fill="none" stroke="var(--ac)" stroke-width="2.500" stroke-linejoin="miter" aria-hidden="true">${IC[k]||IC.star}</svg>`,lis=a=>a.map(x=>`<li>${E(x)}</li>`).join('');
+$('about').innerHTML=SITE.about.map(a=>`<li>${ic(a.icon)}<span>${E(a.text)}</span></li>`).join('');
+$('links').innerHTML=SITE.links.map(a=>`<a href="${E(a.url)}">${ic(a.icon)}${E(a.label||'')}</a>`).join('');
+if(SITE.logo)$('team').innerHTML=`<a class="team" href="${E(SITE.logo.url)}"><img src="${E(SITE.logo.image)}" alt="">${E(SITE.logo.label||'')}</a>`;
+const PJ=SITE.projects;$('plist').innerHTML=Object.entries(PJ).map(([k,q])=>`<a href="#${k}"><div><h3>${E(q.title)}</h3><p class="soft">${E(q.where)}</p></div><p>${E(q.short)} <span class="soft">${E(q.tools)}</span></p><b aria-hidden="true">&gt;</b></a>`).join('');
+for(const k in PJ){const h=$('v-'+k).querySelector('.head');h.querySelector('h2').textContent=PJ[k].title;h.querySelector('.soft').textContent=PJ[k].where+' / '+PJ[k].tools;h.lastElementChild.textContent=PJ[k].long}
+$('facts').innerHTML=PJ.acceleration.facts.map(([a,b])=>`<div><b>${E(a)}</b><span>${E(b)}</span></div>`).join('');
+$('jobs').innerHTML=SITE.experience.map(j=>`<div class="job"><div class="row"><div><h3>${E(j.place)}</h3><span>${E(j.role)}</span></div><span class="soft">${E(j.dates)}</span></div><ul>${lis(j.points)}</ul></div>`).join('');
+$('skills').innerHTML=lis(SITE.skills);$('edu').innerHTML=lis(SITE.education);$('awards').innerHTML=lis(SITE.awards);
+// launch model: the equations of the team's Simulink model (Run_Acceleration_Study.m) with the team's numbers
+const S=[['th','Throttle',20,100,1,100,'%'],['G','Gear ratio',6,20,.1,12.9,':1'],['m','Mass with driver',230,350,5,290,'kg'],['mu','Tyre grip',70,130,1,100,'%'],['h','Centre of gravity height',.2,.4,.005,.265,'m']];
+const p=Object.fromEntries(S.map(s=>[s[0],s[5]])),outs=(k,h)=>document.querySelectorAll(`[data-o="${k}"]`).forEach(e=>e.innerHTML=h);
+document.querySelectorAll('[data-knobs]').forEach((d,i)=>d.innerHTML=S.filter(s=>d.dataset.knobs.split(',').includes(s[0])).map(([k,n,a,b,st,v])=>`<div><label for="s${i}-${k}">${n}<output data-o="v-${k}"></output></label><input id="s${i}-${k}" data-k="${k}" type="range" min="${a}" max="${b}" step="${st}" value="${v}"></div>`).join(''));
+const g=9.81,L=1.53,aF=.796,r=.2032,I=.24,qA=.5*1.225*1.0257,cd=.86,cz=1.29,B=21.39,C=1.5469,E_=-.229,Dk1=-1.085e-4/2,Dk2=1.435,Tm=55.6;
+const MR=[0,10000,11000,12000,13000,14000,15000,16000,16300,16600,17100],MT=[27.8,27.8,27.5,24.8,21.5,18.5,15.3,11.5,10.2,6,0],motor=n=>{if(n>=17100)return 0;let i=1;while(n>MR[i])i++;return 2*(MT[i-1]+(MT[i]-MT[i-1])*(n-MR[i-1])/(MR[i]-MR[i-1]))};
+function sim(p,keep,cap=1,v0=0){
+  const dt=.001,out=[];let t=0,x=0,v=v0/3.6,w=v/r,ax=0,ks=0,pk=0;
   while(x<75&&t<15){
-    const q=.6*v*v,W=p.m*g+q*2,Fz=Math.min(W,W*.52+p.m*ax*p.h/L);
-    const k=Math.max(-.1,Math.min(1,(w*r-v)/v)),D=p.mu*Fz,F=D*Math.sin(C*Math.atan(B*k));
-    const n=w*p.G*60/(2*Math.PI),T=p.th/100*Math.min(230,80000/Math.max(n*Math.PI/30,1))*Math.max(0,Math.min(1,(RPM-n)/300))*p.G;
-    const dF=k<1&&k>-.1?D*Math.cos(C*Math.atan(B*k))*C*B/(1+(B*k)**2)*r/v:0;
-    ax=(F-q*1.1)/p.m;if(out.length%10==0||1)out.push([t,v*3.6,k,ax,x]);ks=Math.max(ks,k);
-    w+=dt*(T-r*F)/I/(1+dt*Math.max(0,r*dF)/I);v+=ax*dt;x+=v*dt;t+=dt;
+    const q=qA*v*v,Fz=(p.m*g+q*cz)*aF/L+p.m*p.h/L*ax,vs=Math.max(v,.5),k=(w*r-v)/vs,D=(Dk2*p.mu/100+Dk1*Fz)*Fz;
+    const u=B*k,at=Math.atan(u),y=u-E_*(u-at),F=D*Math.sin(C*Math.atan(y)),T=Math.min(p.th/100*motor(w*30/Math.PI*p.G),cap*Tm)*p.G;
+    const dF=D*Math.cos(C*Math.atan(y))*C/(1+y*y)*(1-E_*(1-1/(1+u*u)))*B*r/vs;
+    ax=(F-q*cd)/p.m;if(keep)out.push([t,v*3.6,k,ax,x]);if(t>.3){if(k>ks)ks=k;if(ax>pk)pk=ax}
+    w=Math.max(0,w+dt*(T-r*F)/I/(1+dt*Math.max(0,r*dF)/I));v=Math.max(0,v+ax*dt);x+=v*dt;t+=dt;
   }
-  return{t,out,ks,pk:Math.max(...out.map(o=>o[3])),done:x>=75};
+  return{t,out,ks,pk,v:v*3.6};
 }
 let R,SW,GS,mode='th';
-const capped=q=>{const v=2/3.6,D=.66*v*v,a=(q.mu*(q.m*g+1.2*v*v)*.52-D)/(q.m*(1-q.mu*q.h/L));return Math.min(100,95*(q.m*a+D+I*a/r**2)*r/(230*q.G))};
+const capOf=(q,v0=0)=>{const v=v0/3.6,d=qA*cd*v*v;let lo=0,hi=20;for(let i=0;i<40;i++){const s=(lo+hi)/2,Fz=(q.m*g+qA*cz*v*v)*aF/L+q.m*q.h/L*s;(Dk2*q.mu/100+Dk1*Fz)*Fz-d-q.m*s>0?lo=s:hi=s}return Math.min(1,.95*(lo*q.m+d+I*lo/r**2)/(Tm*q.G/r))};
 const line=a=>'M'+a.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 function plot(id,H,title,xt,x0,x1,xs,y0,y1,ys,fy,pts,mark,pts2){
   const c=$(id),w=c.clientWidth;if(!w)return;const l=42,rr=16,T=30,b=40,X=v=>l+(v-x0)/(x1-x0)*(w-l-rr),Y=v=>T+(y1-v)/(y1-y0)*(H-T-b);
   let s=`<text x="0" y="14" font-size="14">${title}</text><text x="${w-rr}" y="${H-3}" text-anchor="end" font-size="14">${xt}</text>`;
-  for(let v=y0;v<=y1+1e-6;v+=ys)s+=`<path d="M${l} ${Y(v)}H${w-rr}" stroke="#ffffff26"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="14">${fy(v)}</text>`;
+  for(let v=y0;v<=y1+1e-6;v+=ys)s+=`<path d="M${l} ${Y(v)}H${w-rr}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="14">${fy(v)}</text>`;
   for(let v=x0;v<=x1+1e-6;v+=xs)s+=`<text x="${X(v)}" y="${H-b+18}" text-anchor="middle" font-size="14">${+v.toFixed(1)}</text>`;
-  s+=`<path d="${line(pts.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="#ffb48a" stroke-width="3" stroke-linejoin="round"/>`;
-  if(pts2)s+=`<path d="${line(pts2.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="#c3d3d3" stroke-width="2" stroke-dasharray="6 5"/>`;
-  if(mark){const mx=X(mark[0]),f=mx>w-130;s+=`<circle cx="${mx}" cy="${Y(mark[1])}" r="7" fill="#f6f2e9" stroke="#0c232b" stroke-width="2"/><text x="${mx+(f?-4:4)}" y="${Y(mark[1])+(pts2?28:-14)}" text-anchor="${f?'end':'start'}" font-size="15" font-weight="600">${mark[2]}</text>`}
+  s+=`<path d="${line(pts.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/>`;
+  if(pts2)s+=`<path d="${line(pts2.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  if(mark){const mx=X(mark[0]),f=mx>w-130;s+=`<circle cx="${mx}" cy="${Y(mark[1])}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><text x="${mx+(f?-4:4)}" y="${Y(mark[1])+(pts2?28:-14)}" text-anchor="${f?'end':'start'}" font-size="15" font-weight="600">${mark[2]}</text>`}
   c.innerHTML=s;
 }
+function home(){const o=R.out.filter((_,i)=>i%10==0),x=Math.ceil(R.t);plot('hc',170,'Speed, km/h','Time, s',0,x,x>8?3:1,0,Math.ceil(R.v/40+.1)*40,40,v=>v,o.map(q=>[q[0],q[1]]),[R.t,R.v,R.v.toFixed(0)+' km/h'])}
 function charts(){
-  const ts=SW.map(q=>q[1]).concat(R.t),a=Math.floor(Math.min(...ts)),b=Math.max(a+2,Math.ceil(Math.max(...ts)+.3)),e=R.t,xm=Math.ceil(e),vm=Math.ceil(R.out.at(-1)[1]/40+.1)*40,km=R.ks>.5?1:R.ks>.2?.5:.2,o=R.out.filter((_,i)=>i%10==0);
+  const ts=SW.map(q=>q[1]).concat(R.t),a=Math.floor(Math.min(...ts)),b=Math.max(a+2,Math.ceil(Math.max(...ts)+.3)),e=R.t,xm=Math.ceil(e),vm=Math.ceil(R.out.at(-1)[1]/40+.1)*40,km=[.1,.2,.5,1,2,5,10,20,50].find(q=>q>=R.ks)||100,o=R.out.filter((_,i)=>i%10==0);
   if(mode==='G'){const y=GS.flatMap(q=>[q[1],q[2]]),a=Math.floor(Math.min(...y)),b=Math.max(a+2,Math.ceil(Math.max(...y))),B=GS.reduce((a,b)=>b[1]<a[1]?b:a);
-    plot('cs',250,'75 m time, s','Gear ratio',2.5,6,.5,a,b,b-a>4?2:1,v=>v,GS,[B[0],B[1],B[1].toFixed(2)+' s'],GS.map(q=>[q[0],q[2]]))}
-  else plot('cs',250,'75 m time, s','Throttle, %',30,100,10,a,b,b-a>4?2:1,v=>v,SW,[p.th,R.t,R.t.toFixed(2)+' s']);
+    plot('cs',260,'75 m time, s','Gear ratio',6,20,2,a,b,b-a>4?2:1,v=>v,GS,[B[0],B[1],B[1].toFixed(2)+' s'],GS.map(q=>[q[0],q[2]]))}
+  else plot('cs',260,'75 m time, s','Throttle, %',20,100,10,a,b,b-a>4?2:1,v=>v,SW,[p.th,R.t,R.t.toFixed(2)+' s']);
   plot('cv',180,'Speed, km/h','Time, s',0,xm,xm>8?3:1,0,vm,40,v=>v,o.map(q=>[q[0],q[1]]));
-  plot('ck',180,'Rear slip ratio','Time, s',0,xm,xm>8?3:1,0,km,km/2,v=>v.toFixed(2),o.map(q=>[q[0],Math.max(0,q[2])]));
+  plot('ck',180,'Rear slip ratio','Time, s',0,xm,xm>8?3:1,0,km,km/2,v=>+v.toFixed(2),o.map(q=>[q[0],Math.min(km,Math.max(0,q[2]))]));
 }
 function run(){
-  R=sim(p);SW=[];for(let q=30;q<=100;q+=2)SW.push([q,sim({...p,th:q}).t]);
-  GS=[];for(let q=2.5;q<=6.01;q+=.1){const c={...p,G:q};GS.push([+q.toFixed(1),sim({...c,th:capped(c)}).t,sim({...c,th:100}).t])}
+  const full=!$('v-acceleration').hidden;R=sim(p,true);SW=[];for(let q=20;q<=100;q+=full?2:4)SW.push([q,sim({...p,th:q}).t]);
   const best=SW.reduce((a,b)=>b[1]<a[1]?b:a);
-  for(const[k,,,,st,,u]of S)$('o-'+k).textContent=p[k].toFixed(st<.1?2:st<1?1:0)+(u?' '+u:'');
-  $('find').textContent=R.ks>.35?`Too much throttle: the rear tyres spin, and about ${best[0]}% would be quicker`:R.t-best[1]<.03?'This throttle is close to the quickest launch this setup can do':`The tyres have grip to spare, and about ${best[0]}% throttle would be quicker`;
-  const B=GS.reduce((a,b)=>b[1]<a[1]?b:a);if(mode==='G')$('find').textContent=`With launch torque held to what the tyres can take (solid line), ${B[0].toFixed(1)} is the quickest ratio. The dashed line is full throttle.`;
-  $('rt').innerHTML=R.t.toFixed(2)+' <small>s</small>';$('rk').textContent=R.ks.toFixed(2);$('ra').innerHTML=(R.pk/g).toFixed(2)+' <small>g</small>';charts();
+  for(const[k,,,,st,,u]of S){outs('v-'+k,p[k].toFixed(st<.01?3:st<1?1:0)+(u&&u[0]!==':'?' ':'')+u);document.querySelectorAll(`[data-k="${k}"]`).forEach(e=>{if(+e.value!==p[k])e.value=p[k]})}
+  let say=R.t-best[1]<.03?'This is close to the quickest launch for this setup.':p.th>best[0]?`Too much throttle: the rear tyres spin. About ${best[0]}% would be ${(R.t-best[1]).toFixed(2)} s quicker.`:`The tyres have grip to spare. About ${best[0]}% throttle would be ${(R.t-best[1]).toFixed(2)} s quicker.`;
+  if(full&&mode==='G'){GS=[];for(let q=6;q<=20;q+=.5){const c={...p,G:q,th:100};GS.push([q,sim(c,false,capOf(c)).t,sim(c).t])}const b=GS.reduce((a,b)=>b[1]<a[1]?b:a);say=`With launch torque held to what the tyres can take (solid line), ${b[0].toFixed(1)}:1 is the quickest ratio. The dashed line is full throttle.`}
+  outs('find',say);outs('rt',R.t.toFixed(2)+' <small>s</small>');outs('rk',R.ks.toFixed(2));outs('ra',(R.pk/g).toFixed(2)+' <small>g</small>');outs('rv',R.v.toFixed(0)+' <small>km/h</small>');full?charts():home();
 }
-for(const[k]of S)$('s-'+k).addEventListener('input',e=>{p[k]=+e.target.value;run()});
+let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;run()})};
+document.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{p[e.dataset.k]=+e.value;soon()}));
 for(const k of['th','G'])$('b-'+k).addEventListener('click',()=>{mode=k;for(const j of['th','G'])$('b-'+j).setAttribute('aria-pressed',j===k);run()});
-$('cs').addEventListener('click',e=>{if(mode!=='th')return;const b=$('cs').getBoundingClientRect(),v=Math.round(30+(e.clientX-b.left-42)/(b.width-58)*70);p.th=Math.max(30,Math.min(100,v));$('s-th').value=p.th;run()});
+$('cs').addEventListener('click',e=>{if(mode!=='th')return;const b=$('cs').getBoundingClientRect();p.th=Math.max(20,Math.min(100,Math.round(20+(e.clientX-b.left-42)/(b.width-58)*80)));run()});
+
 const small=matchMedia('(max-width:560px)');
 // planar double wishbone, mm, x from car centreline, y up, chassis fixed
 const LI=[200,115],LO=[560,115],UI=[250,250],UO=[540,290],CP=[610,0],WC=[610,203],C0=-1.5;
@@ -211,87 +186,57 @@ function solve(z){let a=-.3,b=.3;for(let i=0;i<40;i++){const m=(a+b)/2;pose(m).c
 const sweep=Array.from({length:61},(_,i)=>[i-30,solve(i-30).camber]);
 const f1=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);
 function susp(){
-  const z=+$('trav').value,s=solve(z),Q=P=>P[0].toFixed(1)+' '+(400-P[1]).toFixed(1),ln=(a,b,c,w)=>`<path d="M${Q(a)}L${Q(b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,gy=400-s.cp[1];
-  const dot=P=>`<circle cx="${P[0]}" cy="${400-P[1]}" r="9" fill="#ffb48a" stroke="#0c232b" stroke-width="3"/>`;
+  const z=+$('trav').value,s=solve(z),Q=P=>P[0].toFixed(1)+' '+(400-P[1]).toFixed(1),ln=(a,b,c,w)=>`<path d="M${Q(a)}L${Q(b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`,gy=400-s.cp[1];
+  const dot=P=>`<circle cx="${P[0]}" cy="${400-P[1]}" r="9" fill="var(--ac)" stroke="var(--bg)" stroke-width="3"/>`;
   const rk=[330,345],mid=[(LI[0]+2.2*s.lo[0])/3.2,(LI[1]+2.2*s.lo[1])/3.2];
-  $('susp').innerHTML=`<rect x="-30" y="${gy}" width="860" height="140" fill="#2b2c31"/><path d="M0 -60V${gy}" stroke="#c3d3d3" stroke-width="2" stroke-dasharray="14 6 3 6"/><text x="12" y="-40" font-size="${small.matches?36:22}">Car centreline</text>
-  <path d="M-30 330V60Q60 26 170 60L262 140 212 330Z" fill="#9fb6b9"/><path d="M-30 330V290H222L212 330Z" fill="#8a4b4d"/>
-  <path d="M0 ${400-s.rc-s.cp[1]}L${Q(s.cp)}" stroke="#ffb48a" stroke-width="2" stroke-dasharray="6 6"/>
-  <g transform="translate(${Q(s.wc)}) rotate(${-(s.camber*-1)*1})"><rect x="-92" y="-203" width="184" height="406" rx="34" fill="#121114"/><rect x="-70" y="-126" width="150" height="252" rx="8" fill="#5a545e"/><rect x="50" y="-126" width="30" height="252" rx="8" fill="#a49ba2"/><path d="M-60-203V203M0-203V203M60-203V203" stroke="#2f2b33" stroke-width="3"/></g>
-  ${ln(s.lo,s.up,'#f7f2ec',26)}${ln(LI,s.lo,'#f7f2ec',13)}${ln(UI,s.up,'#f7f2ec',13)}${ln([220,330],mid,'#ffb48a',8)}
+  $('susp').innerHTML=`<rect x="-30" y="${gy}" width="860" height="140" fill="color-mix(in srgb,var(--soft) 10%,var(--bg))"/><path d="M0 -60V${gy}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="14 6 3 6"/><text x="12" y="-40" font-size="${small.matches?36:22}">Car centreline</text>
+  <path d="M-30 330V60Q60 26 170 60L262 140 212 330Z" fill="color-mix(in srgb,var(--soft) 60%,var(--bg))"/><path d="M-30 330V290H222L212 330Z" fill="color-mix(in srgb,var(--soft) 38%,var(--bg))"/>
+  <path d="M0 ${400-s.rc-s.cp[1]}L${Q(s.cp)}" stroke="var(--ac)" stroke-width="2" stroke-dasharray="6 6"/>
+  <g transform="translate(${Q(s.wc)}) rotate(${-(s.camber*-1)*1})"><rect x="-92" y="-203" width="184" height="406" rx="12" fill="color-mix(in srgb,var(--soft) 20%,var(--bg))"/><rect x="-70" y="-126" width="150" height="252" rx="0" fill="color-mix(in srgb,var(--soft) 38%,var(--bg))"/><rect x="50" y="-126" width="30" height="252" rx="0" fill="color-mix(in srgb,var(--soft) 88%,var(--bg))"/><path d="M-60-203V203M0-203V203M60-203V203" stroke="#0a0c0f" stroke-width="3"/></g>
+  ${ln(s.lo,s.up,'#f7f2ec',26)}${ln(LI,s.lo,'#f7f2ec',13)}${ln(UI,s.up,'#f7f2ec',13)}${ln([220,330],mid,'var(--ac)',8)}
   ${[LI,UI,s.lo,s.up].map(dot).join('')}
-  <circle cx="0" cy="${400-s.rc-s.cp[1]}" r="10" fill="#ffb48a"/><text x="18" y="${400-s.rc-s.cp[1]+(-14)}" font-size="${small.matches?36:22}" style="fill:${'#f7f2ec'}">Roll centre</text>
+  <circle cx="0" cy="${400-s.rc-s.cp[1]}" r="10" fill="var(--ac)"/><text x="18" y="${400-s.rc-s.cp[1]+(-14)}" font-size="${small.matches?36:22}" style="fill:${'#f7f2ec'}">Roll centre</text>
   <text x="392" y="${400-(UI[1]+s.up[1])/2-22}" text-anchor="middle" font-size="${small.matches?36:22}">Upper arm</text><text x="380" y="${400-(LI[1]+s.lo[1])/2+38}" text-anchor="middle" font-size="${small.matches?36:22}">Lower arm</text>`;
   $('tz').textContent=z===0?'Ride height':Math.abs(z)+' mm '+(z>0?'bump':'droop');$('kc').textContent=f1(s.camber)+'°';$('kr').innerHTML=f1(s.rc).replace(/\.\d+/,'')+' <small>mm</small>';
   if(!$('cam').clientWidth)return;const c=$('cam'),w=c.clientWidth||320,H=190,l=48,r=10,T=28,b=36,lo=Math.floor(Math.min(...sweep.map(q=>q[1]))*2)/2,hi=Math.ceil(Math.max(...sweep.map(q=>q[1]))*2)/2,X=v=>l+(v+30)/60*(w-l-r),Y=v=>T+(hi-v)/(hi-lo)*(H-T-b);
   let g='<text x="0" y="14" font-size="14">Camber, degrees</text>';for(let v=lo;v<=hi+.01;v+=.5)g+=`<path d="M${l} ${Y(v)}H${w-r}" stroke="#ffffff2a"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="14">${v<0?'−':''}${Math.abs(v).toFixed(1)}</text>`;
   for(const v of[-30,0,30])g+=`<text x="${X(v)}" y="${H-16}" text-anchor="${v<0?'start':v?'end':'middle'}" font-size="14">${v<0?'−30':v||'0 mm'}</text>`;
-  g+=`<path d="M${sweep.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}" fill="none" stroke="#ffb48a" stroke-width="3"/><circle cx="${X(z)}" cy="${Y(s.camber)}" r="7" fill="#f7f2ec" stroke="#0c232b" stroke-width="2"/>`;
+  g+=`<path d="M${sweep.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--ac)" stroke-width="3"/><circle cx="${X(z)}" cy="${Y(s.camber)}" r="7" fill="#f7f2ec" stroke="var(--bg)" stroke-width="2"/>`;
   c.innerHTML=g;
 }
 
+
 $('trav').addEventListener('input',susp);
-
-// mountain road, every layer repeats each 1600 units
-let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,TW=1600;
-function peak(x,w,h,base,lit,shade,snow){
-  const top=base-h,Lf=[],Rt=[],Md=[],n=6;
-  for(let i=1;i<n;i++){const f=i/n,j=()=>(rnd()-.5)*w*.07;Lf.push([x-w*.5*f**1.15+j(),top+h*f]);Rt.push([x+w*.5*f**1.1+j(),top+h*f]);Md.push([x+w*.13*f+(i%2?1:-1)*w*.035,top+h*f])}
-  const a=[x,top],bl=[x-w*.56,base+60],br=[x+w*.56,base+60],bm=[x+w*.1,base+60],P=(q,c)=>`<path d="${line(q)}Z" fill="${c}"/>`;
-  let s=P([a,...Lf,bl,bm,...Md.slice().reverse()],lit)+P([a,...Rt,br,bm,...Md.slice().reverse()],shade);
-  if(snow){s+=P([a,Lf[0],[x-w*.13,top+h*.3],[x-w*.07,top+h*.24],[x-w*.04,top+h*.42],Md[0]],snow[0])+P([a,Rt[0],[x+w*.12,top+h*.3],[x+w*.08,top+h*.24],Md[0]],snow[1]);
-    for(let i=0;i<4;i++){const y=top+h*(.45+i*.12),z=x-w*(.08+rnd()*.12);s+=P([[z,y],[z-w*.09,y+h*.05],[z-w*.05,y+h*.055],[z+w*.02,y+h*.02]],snow[0])}}
-  return s;
-}
-const wrap=f=>[-TW,0,TW].map(f).join('');
-const twice=(id,h)=>{$(id).innerHTML=`<g>${h}</g><g transform="translate(${TW} 0)">${h}</g>`};
-const range=(list,...c)=>list.map(([x,w,h])=>{const k=sd;return wrap(o=>{sd=k;return peak(x+o,w,h,720,...c)})}).join('');
-const clip=(id,h)=>`<clipPath id="c${id}"><path d="M0-200H${TW+.5}V900H0Z"/></clipPath><g clip-path="url(#c${id})">${h}</g>`;
-twice('l0',clip(0,range([[330,560,250],[800,620,300],[1290,560,390],[60,480,260]],'#b5868b','#93717f')));
-twice('l1',clip(1,range([[1450,760,470],[210,480,270],[520,560,330],[905,860,560]],'#7d6f7c','#4f5a6b',['#ffe9da','#a9a9bb'])));
-const tree=(x,y,h)=>`M${x} ${y-h}L${x+h*.14} ${y-h*.62}H${x+h*.07}L${x+h*.2} ${y-h*.32}H${x+h*.1}L${x+h*.26} ${y}H${x-h*.26}L${x-h*.1} ${y-h*.32}H${x-h*.2}L${x-h*.07} ${y-h*.62}H${x-h*.14}Z`;
-const hill=x=>284+16*Math.sin(x/TW*4*Math.PI)+9*Math.sin(x/TW*10*Math.PI+1);
-const pts=(f,a=0,b=TW,s=20)=>{const o=[];for(let x=a;x<=b;x+=s)o.push([x,f(x)]);return o};
-const fh=x=>228+14*Math.sin(x/TW*4*Math.PI+2)+7*Math.sin(x/TW*8*Math.PI);
-const river=(x,w)=>`<path d="M${x} ${fh(x)+14}q${w*.3} 4 ${w*.45} 14t${w*.55} 8q${-w*.2} 8 ${-w*.55} 2t${-w*.45} -24Z" fill="#c9a08f"/>`;
-twice('lm',clip(9,`<path d="${line(pts(fh))}L${TW} 420L0 420Z" fill="#3f6562"/>${river(180,300)}${river(760,240)}${river(1180,330)}`));
-$('clouds').innerHTML=[[150,120,1.3],[640,70,.8],[1120,150,1],[1430,60,1.2]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" opacity=".16"><path d="M0 0Q8-22 40-20 62-48 104-30 140-44 160-16 200-16 208 0Z"/></g>`).join('');
-let far='',near='';for(let i=0;i<120;i++){const x=rnd()*TW,h=18+rnd()*20;far+=wrap(o=>tree(x+o,hill(x)+8,h).replace(/^/,''))}
-for(let i=0;i<70;i++){const x=rnd()*TW,h=34+rnd()*34;near+=wrap(o=>tree(x+o,hill(x)+46,h))}
-twice('l2',clip(2,`<path d="${line(pts(hill))}L${TW} 420L0 420Z" fill="#27494a"/><path d="${far}" fill="#27494a"/><path d="${near}" fill="#173637"/><path d="M0 320H${TW}V420H0Z" fill="#173637"/>`));
-const yr=x=>296+11*Math.sin(x/TW*2*Math.PI)+5*Math.sin(x/TW*6*Math.PI+1);
-let wall='',stones='',arch='';
-for(let x=0;x<TW;x+=20){const y=yr(x+10),up=x%80==0?21:14;wall+=`<rect x="${x+.6}" y="${y-up-4}" width="18.800" height="${up+6}" rx="2.500" fill="${['#a08c88','#8d7d7d','#b39b92'][rnd()*3|0]}"/>`}
-for(let row=0;row<5;row++)for(let x=0;x<TW;x+=32){const X=x+(row%2)*16,y=yr(X)+63+row*17;stones+=`<rect x="${X+1}" y="${y}" width="${28}" height="14.500" rx="3" fill="${['#6d6467','#5e595f','#7b6e6e'][rnd()*3|0]}"/>`}
-for(const c of[250,1050])for(let i=0;i<3;i++){const x=c+i*92,y=yr(x+38)+74;arch+=`<path d="M${x-7} 430V${y+34}A45 45 0 0 1 ${x+83} ${y+34}V430Z" fill="#9b8783"/><path d="M${x} 430V${y+36}A38 38 0 0 1 ${x+76} ${y+36}V430Z" fill="#122a2d"/>`}
-let dash='';for(let x=10;x<TW;x+=80)dash+=`<path d="M${x} ${yr(x)+38}L${x+20} ${yr(x+20)+38}L${x+42} ${yr(x+42)+38}" fill="none" stroke="#ffd9a0" stroke-width="4"/>`;
-const strip=(a,b,c)=>`<path d="${line(pts(x=>yr(x)+a,0,TW+20).concat(pts(x=>yr(x)+b,0,TW+20).reverse()))}Z" fill="${c}"/>`;
-twice('l3',`${wall}${strip(58,170,'#3f4146')}${stones}${arch}${strip(-3,58,'#2b2c31')}${strip(-3,0,'#5b5d64')}${strip(56,62,'#b39b92')}${dash}`);
-let s=520,last=0,raf=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-function draw(){
-  [[0,.015],[1,.04],['m',.14],[2,.32],[3,1]].forEach(([i,k])=>$('l'+i).setAttribute('transform',`translate(${-(s*k%TW).toFixed(2)} 0)`));
-  const x=s+800,z=.32,a=x-73,b=x+81,ya=yr(a)+20,yb=yr(b)+20,an=Math.atan2(yb-ya,b-a)*180/Math.PI,dg=s/(63*z)*180/Math.PI%360;
-  $('car').setAttribute('transform',`translate(800 ${(ya+(yb-ya)*73/154).toFixed(2)}) rotate(${an.toFixed(2)}) scale(${z}) translate(-598 -334)`);
-  $('wr').setAttribute('transform',`translate(370 271) rotate(${dg})`);$('wf').setAttribute('transform',`translate(850 271) rotate(${dg})`);
-}
-const loop=t=>{if(last)s=(s+Math.min(50,t-last)*.17)%(TW*50);last=t;draw();raf=requestAnimationFrame(loop)};
-let seen=false;const sync=()=>{cancelAnimationFrame(raf);last=0;if(on&&seen)raf=requestAnimationFrame(loop);$('play').textContent=on?'Pause the drive':'Start the drive'};
-$('play').addEventListener('click',()=>{on=!on;sync()});
-const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;sync()});io.observe($('scene'));draw();
-
-const views={home:'home',projects:'projects',acceleration:'projects',suspension:'projects',experience:'experience'};
-function route(first){
-  const h=location.hash.slice(1),v=views[h]||'home';
-  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
-  document.body.classList.toggle('home',v==='home');$('mts').setAttribute('transform',v==='home'?'':'translate(0 720) scale(1 .36) translate(0 -720)');
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='projects'){charts();susp()}
-  if(h==='acceleration'||h==='suspension')$(h).scrollIntoView();else if(first!==true)scrollTo(0,0);
-  if(first!==true)(h==='suspension'?$(h):$('v-'+v)).querySelector('h1,h2').focus({preventScroll:true});
-}
+// the drive
+let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,quick=false,sp=0,X=0,last=0,raf=0,seen=true;
+const wheels=[...document.querySelectorAll('#car .w')],car=$('car'),body=car.querySelector('.b');
+// the road: road.webp has the perspective baked into its rows, so each row only needs its own scale and speed
+const cv=$('road'),cx=cv.getContext('2d'),im=s=>{const i=new Image();i.onload=()=>paint();i.src=s;return i},rd=im('road.webp'),gr=im('rail.webp');
+function paint(){
+ const q=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*q),h=Math.round(cv.clientHeight*q),cw=car.clientWidth*q,M=cw/370*78,m=X*q/M;if(!w||!cw)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ cx.clearRect(0,0,w,h);const rh=Math.round(cw*.207),y0=h-rh,mid=w/2,c=([r,g,b],a)=>`rgba(${r*255|0},${g*255|0},${b*255|0},${a})`;
+ if(rd.naturalWidth)for(let y=0;y<rh;y++){const f=y/rh,s=.8+f*.7,T=24*M*s,sr=Math.min(rd.height-1,f*rd.height|0);let x=mid-(m*M*s+mid)%T;while(x>0)x-=T;for(;x<w;x+=T)cx.drawImage(rd,0,sr,rd.width,1,x,y0+y,T+1,1)}
+ const at=(x,y,rx,ry,stops,mode)=>{cx.save();cx.globalCompositeOperation=mode;cx.beginPath();cx.rect(0,y0,w,rh);cx.clip();cx.translate(x,y);cx.scale(rx,ry);const g=cx.createRadialGradient(0,0,0,0,0,1);stops.forEach(([o,k])=>g.addColorStop(o,k));cx.fillStyle=g;cx.fillRect(-1,-1,2,2);cx.restore()};
+ const sh=(sp-420)*.12*q,x0=mid-cw*.42+sh,gy=h-cw*.132;
+ at(x0+cw*1.62,gy-cw*.012,cw*.85,cw*.085,[[0,c(rgb.map(v=>.35+.65*v),.36)],[.5,c(rgb.map(v=>.35+.65*v),.14)],[1,c(rgb,0)]],'lighter');
+ at(x0-cw*.12,gy,cw*.32,cw*.05,[[0,'rgba(255,40,30,.13)'],[1,'rgba(255,40,30,0)']],'lighter');
+ at(x0+cw*.51,gy-cw*.012,cw*.56,cw*.05,[[0,'rgba(0,0,0,.95)'],[.72,'rgba(0,0,0,.8)'],[1,'rgba(0,0,0,0)']],'source-over');
+ if(gr.naturalWidth){const T=12*M*.8,H=T*gr.height/gr.width;let x=mid-(m*M*.8+mid)%T;while(x>0)x-=T;cx.filter='none';for(;x<w;x+=T)cx.drawImage(gr,x,y0-H*.955,T+1,H)}
+ cx.globalCompositeOperation='source-atop';let g=cx.createLinearGradient(0,0,w,0);const e='rgba(4,5,7,';g.addColorStop(0,e+'.45)');g.addColorStop(.28,e+'.12)');g.addColorStop(.65,e+'0)');g.addColorStop(1,e+'.35)');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+ g=cx.createLinearGradient(0,y0-cw*.17,0,y0+rh*.2);g.addColorStop(0,e+'.12)');g.addColorStop(.8,e+'.3)');g.addColorStop(1,e+'0)');cx.fillStyle=g;cx.fillRect(0,0,w,h);cx.globalCompositeOperation='source-over'}
+const put=()=>{const w=car.clientWidth;paint();const a=X/(w*.0663)*180/Math.PI%360;for(const e of wheels)e.style.transform=`rotate(${a}deg)`;
+ body.style.transform=`translateY(${(Math.sin(X/90)*.5+Math.sin(X/37)*.3).toFixed(2)}px)`;car.style.transform=`translateX(${((sp-420)*.12).toFixed(1)}px)`};
+const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const goal=on?(quick?1150:420):0;sp+=(goal-sp)*Math.min(1,dt*1.6);if(!on&&sp<4)sp=0;X+=sp*dt;put();raf=(on||sp)&&seen?requestAnimationFrame(loop):0;if(!raf)last=0};
+const kick=()=>{$('play').textContent=on?'pause':'drive';$('fast').textContent=quick?'slow down':'speed up';if(!raf&&seen)raf=requestAnimationFrame(loop)};
+$('play').addEventListener('click',()=>{on=!on;kick()});$('fast').addEventListener('click',()=>{quick=!quick;on=true;kick()});
+if(on)sp=420;const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;if(seen&&on)kick()});io.observe($('scene'));put();$('play').textContent=on?'pause':'drive';repaint=()=>{if(!raf)put()};addEventListener('resize',repaint);
+// pages
+const V=['home','projects','acceleration','suspension','experience'];
+function route(first){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'home',tab=h in PJ?'projects':h;
+ for(const v of V)$('v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(h==='acceleration')run();if(h==='home')home();if(h==='suspension')susp();if(first!==true){scrollTo(0,0);$('v-'+h).querySelector('h1,h2').focus({preventScroll:true})}}
 run();route(true);addEventListener('hashchange',route);
-const ro=new ResizeObserver(()=>{if(!$('v-projects').hidden){charts();susp()}});ro.observe($('cs'));ro.observe($('cam'));
-small.addEventListener('change',susp);
+const ro=new ResizeObserver(()=>{if(!$('v-home').hidden)home();if(!$('v-acceleration').hidden)charts();if(!$('v-suspension').hidden)susp()});ro.observe($('cs'));ro.observe($('hc'));ro.observe($('cam'));small.addEventListener('change',susp);
 }
 </script>
 </body>
