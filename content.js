@@ -47,13 +47,9 @@ const SITE = {
      write its full file name, like icon: "mountain.jpg" */
   about: [
     { icon: "racecar",   text: "Vehicle dynamics on Mac Formula Electric" },
-    { icon: "badminton", text: "I love playing badminton: OFSAA boys doubles gold (2026), Canadian Nationals bronze (2024)" },
-    { icon: "basketball", text: "I love playing basketball" },
-    { icon: "mountain.jpg", text: "I love hiking" },
-    { icon: "car",       text: "I love learning about cars" },
-    { icon: "wrench",    text: "Spent a summer working in an auto shop" },
-    { icon: "star",      text: "Want to design race cars and supercars" },
-    { icon: "chart",     text: "Wharton investment competition semifinalist" }
+    { icon: "Badminton", text: "I love playing badminton and got a few awards OFSAA boys doubles gold (2026), Canadian Nationals bronze (2024)" },
+    { icon: "Mountain", text: "I love playing basketball and hiking in my freetime" },
+    { icon: "Porsche",      text: "Want to design race cars and supercars" },
   ],
 
   /* ---------- PROJECTS ---------- */
@@ -71,7 +67,7 @@ const SITE = {
       ]
     },
     suspension: {
-      title: "Suspension in Adams Car",
+      title: "Suspension in Adams Car", 
       where: "Learning project",
       tools: "Adams Car",
       short: "How a suspension moves through its travel, and what that does to camber.",
