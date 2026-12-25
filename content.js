@@ -47,9 +47,9 @@ const SITE = {
      write its full file name, like icon: "mountain.jpg" */
   about: [
     { icon: "racecar",   text: "Vehicle dynamics on Mac Formula Electric" },
-    { icon: "Badminton", text: "I love playing badminton and got a few awards OFSAA boys doubles gold (2026), Canadian Nationals bronze (2024)" },
-    { icon: "Mountain", text: "I love playing basketball and hiking in my freetime" },
-    { icon: "Porsche",      text: "Want to design race cars and supercars" },
+    { icon: "Badminton.png",   text: "I love playing badminton and got a few awards OFSAA boys doubles gold (2026), Canadian Nationals bronze (2024)" },
+    { icon: "Mountain.png",   text: "I love playing basketball and hiking in my freetime" },
+    { icon: "Porsche.png",   text: "Want to design race cars and supercars" },
   ],
 
   /* ---------- PROJECTS ---------- */
