@@ -21,7 +21,7 @@ const SITE = {
   /* ---------- TOP OF THE HOME PAGE ---------- */
   name:     "Ethan Wang",
   location: "Markham, Ontario",
-  handle:   "@ethan-wang123",
+  handle:   "ethan.wang1324@gmail.com",
   study:    "Automotive & vehicle engineering at",
   school:   "McMaster University",
   term:     "Summer 2027 co-op",
@@ -30,7 +30,8 @@ const SITE = {
   /* ---------- LINKS NEXT TO YOUR PHOTO ---------- */
   links: [
     { icon: "mail", label: "Email",    url: "mailto:ethan.wang1324@gmail.com" },
-    { icon: "link", label: "LinkedIn", url: "https://www.linkedin.com/in/ethan-wang123" }
+    { icon: "link", label: "LinkedIn", url: "https://www.linkedin.com/in/ethan-wang123" },
+    { icon: "github", label: "GitHub", url: "https://github.com/ethanwang1324-code" }
   ],
 
   /* ---------- TEAM LOGO UNDER THE LINKS ---------- */
@@ -78,9 +79,12 @@ const SITE = {
   /* ---------- EXPERIENCE ---------- */
   experience: [
     { place: "Mac Formula Electric", role: "Vehicle dynamics team member", dates: "Sep 2026 to present", points: [
-      "Helped a teammate build a longitudinal acceleration model in Simulink from scratch",
-      "Wrote sections of the MATLAB script that runs the cases and exports the result figures",
-      "Worked with motor torque curves, Pacejka tyre fits and wind tunnel data as model inputs"
+      "Helped a teammate build a longitudinal acceleration model in Simulink from scratch, for a 290 kg car over a 75 m launch",
+      "Wrote sections of the MATLAB script that runs 71 simulation cases from one command and exports 5 result figures",
+      "Studied how a 10% change in each of 8 parameters affects 75 m time, and compared 25 gear ratios from 6:1 to 30:1",
+      "Used 5 wind tunnel runs from 51 to 92 km/h, which fit a drag coefficient of 0.86 and a downforce coefficient of 1.29",
+      "Used the team's Pacejka tyre fit, where grip peaks at about 7% slip, and a 27.8 Nm motor torque curve for each of two rear motors",
+      "Model prediction at 12.9:1 gearing: 75 m in 4.5 s at 72% throttle, against 5.2 s at full throttle, where the rear tyres spin"
     ]},
     { place: "TYT Auto Ltd.", role: "Automotive shop assistant", dates: "Jun to Aug 2026", points: [
       "Performed oil changes and assisted licensed mechanics with checks and repairs",
